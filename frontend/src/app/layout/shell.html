@@ -1,0 +1,35 @@
+<a class="skip" href="#main" (click)="$event.preventDefault(); main.focus()">Skip to content</a>
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" routerLink="/" (click)="menuOpen.set(false)">KARYVA<small>Global Business Operations</small></a>
+    <button class="menu" type="button" [attr.aria-expanded]="menuOpen()" aria-controls="nav" (click)="menuOpen.set(!menuOpen())">Menu</button>
+    <nav id="nav" [class.open]="menuOpen()">
+      @for (l of links; track l.path) {
+        <a [routerLink]="l.path" routerLinkActive="active" (click)="menuOpen.set(false)">{{ l.label }}</a>
+      }
+      <a class="btn" routerLink="/contact" (click)="menuOpen.set(false)">Discuss your project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" #main tabindex="-1"><router-outlet /></main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <p class="brand">KARYVA</p>
+      <p>Reliable Business Operations. Delivered with Precision.</p>
+    </div>
+    <div>
+      @for (l of links; track l.path) { <a [routerLink]="l.path">{{ l.label }}</a> }
+    </div>
+    <div>
+      <a routerLink="/contact">Contact</a>
+      <a routerLink="/privacy">Privacy</a>
+      @if (site.email) { <a [href]="'mailto:' + site.email">{{ site.email }}</a> }
+      @if (site.linkedin) { <a [href]="site.linkedin" target="_blank" rel="noopener">LinkedIn</a> }
+      <p>{{ site.location }}</p>
+    </div>
+  </div>
+  <p class="wrap copy">© {{ year }} KARYVA. Outsource. Optimize. Grow.</p>
+</footer>
